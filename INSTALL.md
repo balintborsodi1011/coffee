@@ -16,8 +16,8 @@ running application in about five minutes.
 **With git:**
 
 ```bash
-git clone https://github.com/<you>/coffee_scriptable.git
-cd coffee_scriptable
+git clone https://github.com/balintborsodi1011/coffee.git
+cd coffee
 ```
 
 **Without git:** on the repository page choose **Code ▸ Download ZIP**, unzip it,
@@ -62,7 +62,12 @@ python main.py
 The main window should open. For a first look, press **F1** (Help ▸ Command
 Reference) to see every scriptable command.
 
-## 6. Optional: run the benchmark
+## 6. Optional: build a standalone `COFFEE.exe`
+
+To create a Windows program that runs without Python installed, follow
+[BUILD_EXE.md](BUILD_EXE.md) (or run `build_exe.bat`).
+
+## 7. Optional: run the benchmark
 
 ```bash
 python tests/bench_sparse_vs_dense.py --quick

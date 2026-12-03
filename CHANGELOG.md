@@ -13,4 +13,17 @@ uses [Semantic Versioning](https://semver.org/).
 - `README.md` with quick installation guide, and detailed `INSTALL.md`.
 - MIT `LICENSE`.
 - `.gitignore`, `requirements.txt`, `requirements-dev.txt`.
+- `tests/bench_sparse_vs_dense.py`, a stand-alone sparse-vs-dense solver benchmark.
 - `__version__` in `feaapp/__init__.py`.
+- `BUILD_EXE.md` guide and `build_exe.bat` script for building a standalone Windows exe with PyInstaller.
+
+### Changed
+- Renamed entry point `main_v6.py` to `main.py`.
+- `tests/` now contains only the benchmark.
+
+### Removed
+- Old validation scripts `tests/plate_heat_transfer.py` and
+  `tests/plane_strain_thermal_check.py`.
+
+[Unreleased]: https://github.com/balintborsodi1011/coffee/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/balintborsodi1011/coffee/releases/tag/v1.0.1

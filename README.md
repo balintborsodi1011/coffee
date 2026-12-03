@@ -12,8 +12,8 @@ You need **Python 3.10+** (and optionally Git). Then:
 
 ```bash
 # 1. Get the code
-git clone https://github.com/<you>/coffee_scriptable.git
-cd coffee_scriptable
+git clone https://github.com/balintborsodi1011/coffee.git
+cd coffee
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
@@ -31,6 +31,9 @@ No Git? Click **Code ▸ Download ZIP** on the repository page, unzip it, and st
 
 👉 **Full step-by-step guide with troubleshooting: [INSTALL.md](INSTALL.md)**
 
+🪟 **Want a standalone Windows program (`COFFEE.exe`)?** Build it from source with
+[BUILD_EXE.md](BUILD_EXE.md), or just run `build_exe.bat`.
+
 ---
 
 ## Features
@@ -47,6 +50,7 @@ No Git? Click **Code ▸ Download ZIP** on the repository page, unzip it, and st
 
 ```
 main.py               Application entry point
+build_exe.bat         Builds COFFEE.exe with PyInstaller (see BUILD_EXE.md)
 feaapp/               Application package
   kernel.py             FEM kernel
   solver.py             Solvers

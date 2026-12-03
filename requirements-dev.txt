@@ -2,3 +2,4 @@
 -r requirements.txt
 pandas     # compare_validation.py
 psutil     # optional: more accurate memory measurements in tests/bench_sparse_vs_dense.py
+pyinstaller   # only for building the .exe, see BUILD_EXE.md
