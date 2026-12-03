@@ -1,0 +1,4 @@
+# Optional extras (not needed to run the application)
+-r requirements.txt
+pandas     # compare_validation.py
+psutil     # optional: more accurate memory measurements in tests/bench_sparse_vs_dense.py

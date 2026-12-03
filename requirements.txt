@@ -1,0 +1,6 @@
+pyside6
+matplotlib
+numpy
+scipy
+gmsh
+pillow

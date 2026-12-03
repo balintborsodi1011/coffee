@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Visual Studio / editors
+.vs/
+*.suo
+*.user
+.vscode/
+.idea/
+
+# Build output
+build/
+dist/
+
+# Logs and scratch
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Benchmark output
+bench_results/
