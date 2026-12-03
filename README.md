@@ -12,7 +12,7 @@ You need **Python 3.10+** (and optionally Git). Then:
 
 ```bash
 # 1. Get the code
-git clone https://github.com/<you>/coffee_scriptable.git
+git clone https://github.com/<you>/coffee.git
 cd coffee_scriptable
 
 # 2. Create and activate a virtual environment
