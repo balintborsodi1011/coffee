@@ -4668,6 +4668,7 @@ def _make_solid_snapshot(u_full, node_ids, node_coords, mesh, dpn, nid2idx,
 
         node_stress_sum = np.zeros((N,3)); node_strain_sum = np.zeros((N,3))
         node_princ_sum  = np.zeros((N,3)); node_trc_sum    = np.zeros(N)
+        node_vm_sum     = np.zeros(N)
         node_stress_cnt = np.zeros(N)
         ns_ids_2d = [ns.id for ns in named_sel_store.all() if ns.dim==2] if named_sel_store else []
         all_ns_ids = sorted(set(mat_ns_ids))
@@ -4752,6 +4753,7 @@ def _make_solid_snapshot(u_full, node_ids, node_coords, mesh, dpn, nid2idx,
                 node_strain_sum[nid_i]+=[nodal_exx[li],nodal_eyy[li],nodal_exy[li]]
                 node_princ_sum[nid_i] +=[nodal_s1[li],nodal_s2[li],nodal_s3[li]]
                 node_trc_sum[nid_i]   += nodal_trc[li]
+                node_vm_sum[nid_i]    += nodal_vm[li]
                 node_stress_cnt[nid_i]+=1
 
         for i in range(N):
@@ -4763,7 +4765,11 @@ def _make_solid_snapshot(u_full, node_ids, node_coords, mesh, dpn, nid2idx,
                 r.node_exx[i]=e[0]; r.node_eyy[i]=e[1]; r.node_exy[i]=e[2]
                 r.node_s1[i]=p[0]; r.node_s2[i]=p[1]; r.node_s3[i]=p[2]
                 r.node_tresca[i]=node_trc_sum[i]/node_stress_cnt[i]
-                r.node_vmises[i]=math.sqrt(s[0]**2+s[1]**2-s[0]*s[1]+3*s[2]**2)
+                # Average of the per-element nodal von Mises values (each formed
+                # from the full 3-D tensor incl. sigma_z), exactly as for Tresca and
+                # as in the stationary solver. Recomputing it from the averaged
+                # in-plane stresses would imply sigma_z = 0 (wrong in plane strain).
+                r.node_vmises[i]=node_vm_sum[i]/node_stress_cnt[i]
 
     return r
 
